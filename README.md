@@ -1,21 +1,37 @@
 # Hermes Watch Client
 
-Standalone Wear OS client for Hermes.
+Private Wear OS client for Hermes Agent.
 
-## What It Contains
+Hermes Watch Client keeps the smallest useful Hermes control surface on the
+wrist: voice prompts, quick text prompts, compact session access, and a status
+check that can use either a public Hermes URL or a local PC hotspot gateway.
 
-- Native Wear OS app module: `app`
-- Package: `local.hermes.wear`
-- Voice/text prompts, sessions, and compact Hermes status UI
-- Watch install helper scripts in `scripts`
+## Highlights
 
-## Build
+- Native Wear OS app, package `local.hermes.wear`.
+- Voice-first prompt flow for fast requests.
+- Compact text prompt mode for short commands.
+- Recent sessions view.
+- Public HTTPS endpoint support.
+- Local PC hotspot gateway fallback.
+- Simple install helper for ADB-paired watches.
+
+## Repository Layout
+
+```text
+app/       Wear OS app source
+scripts/   Build/install helper scripts
+docs/      Architecture, setup, and release notes
+```
+
+## Quick Start
 
 ```powershell
 .\gradlew.bat :app:assembleDebug --console=plain
+.\scripts\install-hermes-watch.ps1
 ```
 
-To compile default connection values into a local debug build:
+To compile local debug defaults without hardcoding secrets:
 
 ```powershell
 $env:HERMES_DEFAULT_URL='https://mobile.example.com'
@@ -23,12 +39,13 @@ $env:HERMES_DEFAULT_TOKEN='...'
 .\gradlew.bat :app:assembleDebug --console=plain
 ```
 
-Do not commit real tokens.
+Do not commit real tokens or signing keys.
 
-## Install To Debug-Connected Watch
+## Documentation
 
-```powershell
-.\scripts\install-hermes-watch.ps1
-```
-
-The watch client can use the public Hermes URL or the local PC hotspot gateway when the watch is connected to the PC-hosted network.
+- [Setup](docs/SETUP.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Release](docs/RELEASE.md)
+- [GitHub setup](GITHUB.md)
+- [Roadmap](ROADMAP.md)
+- [Security](SECURITY.md)
