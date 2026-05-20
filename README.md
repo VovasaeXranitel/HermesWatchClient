@@ -1,6 +1,6 @@
 # Hermes Watch Client
 
-Private Wear OS client for Hermes Agent.
+Wear OS client for Hermes Agent.
 
 Hermes Watch Client keeps the smallest useful Hermes control surface on the
 wrist: voice prompts, quick text prompts, compact session access, and a status
